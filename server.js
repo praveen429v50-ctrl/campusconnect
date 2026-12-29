@@ -19,7 +19,7 @@ const __dirname = path.dirname(__filename);
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const DATA_DIR = path.join(__dirname, 'data');
 const SEED_PATH = path.join(DATA_DIR, 'seed.json');
-const STORE_PATH = path.join(DATA_DIR, 'store.json');
+const STORE_PATH = path.join('/tmp', 'campusconnect-store.json');
 
 const PORT = Number(process.env.PORT) || 3000;
 
@@ -56,7 +56,7 @@ function hydrateSeedDates(seed) {
 }
 
 function loadStore() {
-  if (fs.existsSync(STORE_PATH)) {
+  if (fs.existsSync(/tmp/campusconnect-store.json)) {
     try {
       return JSON.parse(fs.readFileSync(STORE_PATH, 'utf8'));
     } catch {
@@ -70,8 +70,11 @@ function loadStore() {
 }
 
 function saveStore(store) {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
-  fs.writeFileSync(STORE_PATH, JSON.stringify(store, null, 2), 'utf8');
+  fs.writeFileSync(
+    STORE_PATH,
+    JSON.stringify(store, null, 2),
+    'utf8'
+  );
 }
 
 let db = loadStore();

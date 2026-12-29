@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CampusConnect — AI Student Community &amp; Opportunity Platform</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <!-- Sidebar -->
+      <aside id="sidebar" class="sidebar" aria-label="Primary navigation">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+              <circle cx="8" cy="14" r="3.5" fill="currentColor" />
+              <circle cx="20" cy="8" r="3.5" fill="currentColor" opacity="0.88" />
+              <circle cx="20" cy="20" r="3.5" fill="currentColor" opacity="0.72" />
+              <path d="M11.1 12.4L16.9 9.6M11.1 15.6L16.9 18.4M20 11.5V16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">CampusConnect</div>
+            <div class="brand-sub">AI Campus Ecosystem</div>
+          </div>
+        </div>
+
+        <nav id="nav-list" class="nav-list"></nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-tip">
+            <div class="sidebar-tip-title">One Campus, Connected</div>
+            <p>Verified feeds replace scattered WhatsApp groups. Edit your skills to recalculate every AI match live.</p>
+          </div>
+          <button id="reset-demo-btn" class="btn btn-ghost btn-sm full-width" type="button">
+            Reset demo data
+          </button>
+        </div>
+      </aside>
+
+      <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+      <!-- Main content -->
+      <div class="main-wrap">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="Open menu"></button>
+            <form id="global-search-form" class="smart-search" autocomplete="off">
+              <span id="search-icon" class="search-icon" aria-hidden="true"></span>
+              <input
+                id="global-search-input"
+                type="search"
+                placeholder='Smart AI search: "python ml internship" or "remote hackathon"'
+                aria-label="Search opportunities with natural language"
+              />
+              <button id="search-clear" class="search-clear hidden" type="button" aria-label="Clear search">&times;</button>
+            </form>
+          </div>
+
+          <div class="topbar-right">
+            <button id="quick-post-btn" class="btn btn-primary btn-sm hide-xs" type="button">
+              + Share Opportunity
+            </button>
+            <button id="notif-btn" class="icon-btn notif-btn" type="button" aria-label="Notifications"></button>
+            <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode"></button>
+            <div class="persona-wrap">
+              <label for="persona-select" class="sr-only">Switch demo student</label>
+              <select id="persona-select" class="persona-select" title="Switch active student persona"></select>
+            </div>
+          </div>
+        </header>
+
+        <main id="view-root" class="view-root">
+          <div class="loading-state">
+            <div class="spinner"></div>
+            <p>Loading your personalized campus ecosystem…</p>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Notification Drawer -->
+    <div id="notif-drawer" class="popover-panel hidden" role="dialog" aria-label="Notifications"></div>
+
+    <!-- Modal Root -->
+    <div id="modal-root" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div id="modal-card" class="modal-card"></div>
+    </div>
+
+    <!-- Toast Root -->
+    <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>
